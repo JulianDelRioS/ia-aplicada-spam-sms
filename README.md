@@ -19,6 +19,7 @@ Tope de diseño: como máximo **1 % de mensajes legítimos marcados**; dentro de
 - Con abstención: 8,2 % de los mensajes a revisión; spam entregado al cliente: 1 de 98.
 - Latencia p95: 3,8 ms por mensaje en CPU, con explicación; modelo de 1,1 MB.
 - El FPR quedó en 1,03 %, un mensaje sobre el tope: se reporta sin reajustar el umbral.
+- **Referencia LLM zero-shot (Claude):** recall 0,980 y FPR 0,29 %; mismo recall que M1 (IC de la diferencia incluye el cero) y menos falsos positivos, pero con posible contaminación y mayor costo. Ver `docs/llm_prompt.md` y `src/llm_eval.py`.
 
 Detalle, errores y límites: `docs/model_system_card.md`. Datos: `docs/data_card.md`.
 
@@ -34,6 +35,7 @@ python src/baselines.py     # hito 2: B0, B1 y M1 en validación + variabilidad 
 python src/final_eval.py    # evaluación ÚNICA en test: umbrales, IC bootstrap, abstención, errores, operación
 python src/ood_eval.py      # prueba cualitativa fuera de distribución y adversarial (24 mensajes sintéticos)
 python src/test_rf1.py      # verifica el formato JSON y la explicación en 50 mensajes
+python src/llm_eval.py      # métricas de la comparación con un LLM zero-shot (predicciones ya guardadas)
 ```
 
 ## Demo en vivo
@@ -58,6 +60,7 @@ Se usó **Claude (Anthropic)** como asistente en:
 - la estructura y redacción de la propuesta (hito 1);
 - la escritura del código de `src/` (carga, partición, baselines, sistema final, evaluación, demo y pruebas);
 - la redacción de los 24 mensajes sintéticos de `data/ood/adversarial_ood.csv`;
+- **como modelo evaluado:** Claude clasificó el test en la comparación con un LLM zero-shot (`results/llm_zeroshot_pred.csv`);
 - la redacción de la data card, la model/system card y las diapositivas.
 
 El autor revisó los resultados y es responsable de las decisiones del proyecto. Los resultados se generan con los scripts de este repositorio y se pueden reproducir con los comandos de arriba.

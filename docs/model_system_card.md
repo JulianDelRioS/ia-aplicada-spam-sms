@@ -27,7 +27,8 @@ Aprendizaje supervisado: clasificador binario de texto.
 | Entrenamiento final | train + validación (4.395 mensajes); el test no participa |
 
 **Alternativas comparadas:** B0 (clase mayoritaria) y B1 (TF-IDF de palabras + Naive Bayes, el baseline de la propuesta), en el mismo split y con la misma métrica.
-**Descartadas:** LLM o agente (el problema es clasificar, no generar); fine-tuning de un Transformer (M1 ya cumple con 3,8 ms y ~1 MB); M2 con embeddings de oraciones (planificado; no se implementó porque el entorno no tenía acceso al modelo preentrenado y M1 ya cumplía el criterio en validación; queda como trabajo futuro, idealmente multilingüe para el español).
+**LLM zero-shot:** probado como referencia en el test (§4b), descartado para operar por costo, latencia, privacidad y reproducibilidad.
+**Descartadas:** agente (el problema es clasificar, no generar); fine-tuning de un Transformer (M1 ya cumple con 3,8 ms y ~1 MB); M2 con embeddings de oraciones (planificado; no se implementó porque el entorno no tenía acceso al modelo preentrenado y M1 ya cumplía el criterio en validación; queda como trabajo futuro, idealmente multilingüe para el español).
 
 ## 4. Evaluación
 **Protocolo:** métrica primaria = recall de spam con FPR ≤ 1 % (umbral fijado sin mirar el test); secundarias = PR-AUC de spam y F1 macro; operación = latencia p95 y tamaño. Variabilidad con 5 particiones train/val; IC 95 % por bootstrap (2.000 remuestreos) en test.
@@ -51,6 +52,21 @@ Aprendizaje supervisado: clasificador binario de texto.
 | Recall ≥ 0,90 con FPR ≤ 1 % en test | 0,980 con FPR 1,03 % | Recall sí; FPR al límite (+1 mensaje) |
 | Supera a B1 con IC 95 % que excluye el cero | +0,09 [0,039; 0,149] | Sí |
 | Latencia p95 ≤ 50 ms | 3,8 ms (con explicación) | Sí |
+
+
+### 4b. Comparación mínima con un LLM zero-shot (sugerida en la presentación intermedia)
+Instrucción fija en `docs/llm_prompt.md`, escrita antes de leer el test; Claude (Anthropic) clasificó los 776 SMS sin ejemplos y sin ver etiquetas. Métricas con `src/llm_eval.py`.
+
+| Modelo | Recall spam | FPR | F1 macro | Spam detectado | Legítimos marcados |
+|---|---|---|---|---|---|
+| M1 (sistema) | 0,980 | 1,03 % | 0,974 | 96 / 98 | 7 / 678 |
+| LLM zero-shot | 0,980 | 0,29 % | 0,988 | 96 / 98 | 2 / 678 |
+
+- **Recall igual:** la diferencia M1 − LLM tiene IC 95 % [−0,029; +0,031], incluye el cero.
+- **El LLM marca menos legítimos (2 frente a 7):** entiende mejor la intención, por ejemplo la alerta de seguridad del banco.
+- **Errores del LLM:** 2 FP (una encuesta automatizada y «Your daily text from me», ambos con etiqueta discutible) y 2 FN (un mensaje críptico y el titular «Latest News!»).
+- **Límites:** (1) posible contaminación: el dataset es público desde 2011 y el mismo asistente había visto los 9 errores de M1; (2) no reproducible por script (las predicciones quedan guardadas en `results/llm_zeroshot_pred.csv`); (3) sin probabilidad, así que no permite fijar el umbral ni la abstención; (4) latencia y costo no medidos de forma comparable; un LLM externo implica enviar SMS de clientes a terceros.
+- **Conclusión:** el LLM no mejora la detección y reduce los falsos positivos, pero a un costo operativo mucho mayor. Uso razonable: **segundo nivel solo para el 8 % de mensajes en revisión**, no para todo el tráfico.
 
 ### Sistema con abstención (test)
 - Deriva a revisión el **8,2 %** de los mensajes (≤ 10 %, cumple RF2): 63 legítimos y 1 spam.
@@ -107,6 +123,7 @@ Aprendizaje supervisado: clasificador binario de texto.
 **¿Qué eliminar para reducir costo o complejidad a la mitad?** La parte de caracteres de TF-IDF reduciría tamaño y latencia, a costa de robustez frente a la ofuscación; la explicación top-5 también puede apagarse en producción masiva.
 
 ## 9. Trabajo futuro
+0. LLM como revisor de segundo nivel solo para la zona de revisión, medido por API (latencia, costo) y con datos no contaminados.
 1. M2 con embeddings **multilingües** para medir y mejorar el desempeño en español.
 2. Zona de revisión a ambos lados del umbral de spam.
 3. Datos recientes de smishing en Chile, con permiso y anonimización.
