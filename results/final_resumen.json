@@ -4,7 +4,7 @@
       "t_spam": 0.1194104804616926
     },
     "M1_tfidf_wc_logreg": {
-      "t_spam": 0.28713462955370955,
+      "t_spam": 0.28713462955370933,
       "t_review": 0.04073895159377436,
       "oof_revision_pct": 0.0885
     }
@@ -40,9 +40,9 @@
     "B1_recall_test_sin_casi_dup": 0.8875
   },
   "operacion": {
-    "lat_p50_ms_con_explicacion": 2.407,
-    "lat_p95_ms_con_explicacion": 3.771,
+    "lat_p50_ms_con_explicacion": 2.392,
+    "lat_p95_ms_con_explicacion": 3.002,
     "tam_modelo_mb": 1.08,
-    "entrenamiento_s": 0.5
+    "entrenamiento_s": 0.79
   }
 }
