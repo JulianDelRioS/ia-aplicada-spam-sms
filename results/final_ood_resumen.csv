@@ -1,0 +1,5 @@
+categoria,acierto,error_automatico,revision
+legitimo_en,1,1,4
+legitimo_es,2,2,2
+smishing_es,2,2,2
+spam_ofuscado_en,5,0,1

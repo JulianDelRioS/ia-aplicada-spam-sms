@@ -1,0 +1,5 @@
+,recall_spam_fpr1,recall_spam_fpr1,fpr,fpr,pr_auc,pr_auc,f1_macro,f1_macro
+,mean,std,mean,std,mean,std,mean,std
+modelo,,,,,,,,
+B1_tfidf_nb,0.8633,0.0303,0.0103,0.0043,0.9458,0.0241,0.9387,0.0162
+M1_tfidf_wc_logreg,0.9673,0.0151,0.0086,0.0024,0.9856,0.0086,0.974,0.0082

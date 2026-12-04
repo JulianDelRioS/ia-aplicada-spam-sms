@@ -1,0 +1,48 @@
+{
+  "umbrales": {
+    "B1_tfidf_nb": {
+      "t_spam": 0.1194104804616926
+    },
+    "M1_tfidf_wc_logreg": {
+      "t_spam": 0.28713462955370955,
+      "t_review": 0.04073895159377436,
+      "oof_revision_pct": 0.0885
+    }
+  },
+  "bootstrap": {
+    "B1_recall_IC95": [
+      0.8283,
+      0.9479
+    ],
+    "M1_recall_IC95": [
+      0.9487,
+      1.0
+    ],
+    "dif_M1_B1_IC95": [
+      0.0388,
+      0.1485
+    ],
+    "dif_M1_B1_media": 0.09
+  },
+  "abstencion": {
+    "revision_pct": 0.0825,
+    "spam_entregado_pct_del_spam": 0.0102,
+    "legitimos_marcados_spam_pct": 0.0103,
+    "spam_en_revision": 1,
+    "legitimos_en_revision": 63,
+    "errores_fuera_de_revision": 8,
+    "errores_sin_abstencion": 9
+  },
+  "casi_duplicados": {
+    "casi_duplicados_test": 21,
+    "casi_duplicados_test_spam": 18,
+    "M1_recall_test_sin_casi_dup": 0.975,
+    "B1_recall_test_sin_casi_dup": 0.8875
+  },
+  "operacion": {
+    "lat_p50_ms_con_explicacion": 2.407,
+    "lat_p95_ms_con_explicacion": 3.771,
+    "tam_modelo_mb": 1.08,
+    "entrenamiento_s": 0.5
+  }
+}

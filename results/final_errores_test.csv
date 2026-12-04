@@ -1,0 +1,10 @@
+id,tipo,label,p_spam,decision,casi_dup,text
+1813,FN,spam,0.03505593722787465,entregar,False,Would you like to see my XXX pics they are so hot they were nearly banned in the uk!
+5064,FN,spam,0.07413456047388564,revisar,False,"Latest News! Police station toilet stolen, cops have nothing to go on!"
+2415,FP,ham,0.31290780427800235,spam,False,Misplaced your number and was sending texts to your old number. Wondering why i've not heard from you this year. All the best in your mcat. Got this number from my atlanta friends
+3481,FP,ham,0.32717550552081115,spam,False,"Sir, i am waiting for your call, once free please call me."
+1262,FP,ham,0.347764757653608,spam,False,Your daily text from me – a favour this time
+178,FP,ham,0.3600916344354915,spam,False,Hi! You just spoke to MANEESHA V. We'd like to know if you were satisfied with the experience. Reply Toll Free with Yes or No.
+3599,FP,ham,0.37985705498786804,spam,False,"Please protect yourself from e-threats. SIB never asks for sensitive information like Passwords,ATM/SMS PIN thru email. Never share your password with anybody."
+3765,FP,ham,0.5346399358002002,spam,False,", ow u dey.i paid 60,400thousad.i told  u would call . "
+969,FP,ham,0.5685206518828831,spam,False,26th OF JULY

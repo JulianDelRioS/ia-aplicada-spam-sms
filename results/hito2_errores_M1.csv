@@ -1,0 +1,9 @@
+id,tipo,label,p_spam,pred_B1,text
+850,FN (spam no detectado),spam,0.04165984699904052,0,Hello. We need some posh birds and chaps to user trial prods for champneys. Can i put you down? I need your address and dob asap. Ta r
+4222,FN (spam no detectado),spam,0.059172583254514216,0,Money i have won wining number 946 wot do i do next
+3890,FN (spam no detectado),spam,0.06047666611977843,0,"In The Simpsons Movie released in July 2007 name the band that died at the start of the film? A-Green Day, B-Blue Day, C-Red Day. (Send A, B or C)"
+3949,FN (spam no detectado),spam,0.2257555395601143,0,Missed call alert. These numbers called but left no message. 07008009200
+487,FP (legítimo marcado),ham,0.378541212403583,0,Are you free now?can i call now?
+4416,FP (legítimo marcado),ham,0.4737068939697199,1,I (Career Tel) have added u as a contact on INDYAROCKS.COM to send FREE SMS. To remove from phonebook - sms NO to  &lt;#&gt;
+1945,FP (legítimo marcado),ham,0.6433546210024431,0,From tomorrow onwards eve 6 to 3 work.
+2890,FP (legítimo marcado),ham,0.743114960706093,0,Your bill at 3 is £33.65 so thats not bad!

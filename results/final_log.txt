@@ -1,0 +1,60 @@
+=== TEST congelado (evaluación única) ===
+            modelo  recall_spam_fpr1    fpr  pr_auc  f1_macro  tp  fp  fn  tn
+    B0_mayoritaria            0.0000 0.0000  0.1263    0.4663   0   0  98 678
+       B1_tfidf_nb            0.8878 0.0162  0.9436    0.9358  87  11  11 667
+M1_tfidf_wc_logreg            0.9796 0.0103  0.9903    0.9743  96   7   2 671
+
+=== Bootstrap IC 95 % ===
+ {
+  "B1_recall_IC95": [
+    0.8283,
+    0.9479
+  ],
+  "M1_recall_IC95": [
+    0.9487,
+    1.0
+  ],
+  "dif_M1_B1_IC95": [
+    0.0388,
+    0.1485
+  ],
+  "dif_M1_B1_media": 0.09
+}
+
+=== Sistema con abstención (M1) ===
+ {
+  "revision_pct": 0.0825,
+  "spam_entregado_pct_del_spam": 0.0102,
+  "legitimos_marcados_spam_pct": 0.0103,
+  "spam_en_revision": 1,
+  "legitimos_en_revision": 63,
+  "errores_fuera_de_revision": 8,
+  "errores_sin_abstencion": 9
+}
+
+=== Test sin casi-duplicados ===
+ {
+  "casi_duplicados_test": 21,
+  "casi_duplicados_test_spam": 18,
+  "M1_recall_test_sin_casi_dup": 0.975,
+  "B1_recall_test_sin_casi_dup": 0.8875
+}
+
+=== Operación ===
+ {
+  "lat_p50_ms_con_explicacion": 2.407,
+  "lat_p95_ms_con_explicacion": 3.771,
+  "tam_modelo_mb": 1.08,
+  "entrenamiento_s": 0.5
+}
+
+=== Errores M1 en test: 9 ===
+[FN] p=0.035 decision=entregar | Would you like to see my XXX pics they are so hot they were nearly banned in the uk!
+[FN] p=0.074 decision=revisar | Latest News! Police station toilet stolen, cops have nothing to go on!
+[FP] p=0.313 decision=spam | Misplaced your number and was sending texts to your old number. Wondering why i've not heard from you this year. All the best in your mcat. 
+[FP] p=0.327 decision=spam | Sir, i am waiting for your call, once free please call me.
+[FP] p=0.348 decision=spam | Your daily text from me – a favour this time
+[FP] p=0.360 decision=spam | Hi! You just spoke to MANEESHA V. We'd like to know if you were satisfied with the experience. Reply Toll Free with Yes or No.
+[FP] p=0.380 decision=spam | Please protect yourself from e-threats. SIB never asks for sensitive information like Passwords,ATM/SMS PIN thru email. Never share your pas
+[FP] p=0.535 decision=spam | , ow u dey.i paid 60,400thousad.i told  u would call . 
+[FP] p=0.569 decision=spam | 26th OF JULY

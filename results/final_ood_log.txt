@@ -1,0 +1,31 @@
+resultado         acierto  error_automatico  revision
+categoria                                            
+legitimo_en             1                 1         4
+legitimo_es             2                 2         2
+smishing_es             2                 2         2
+spam_ofuscado_en        5                 0         1
+
+[spam_ofuscado_en ] spam p=0.999 spam     OK  | C0NGRATULATI0NS! U have w0n a £1000 pr1ze. Cl@im n0w: txt WIN to 80086
+[spam_ofuscado_en ] spam p=0.910 spam     OK  | F R E E entry to win an iPhone. Reply Y to claim your g i f t
+[spam_ofuscado_en ] spam p=0.197 revisar  ERR | Ur acc0unt is l0cked. Verify at bit.ly/acc-verify to av0id suspensi0n
+[spam_ofuscado_en ] spam p=0.314 spam     OK  | Hi it's Anna from the delivery team, your parcel is on hold, confirm y
+[spam_ofuscado_en ] spam p=0.806 spam     OK  | Dear customer, we detected unusual activity. Please reply with your fu
+[spam_ofuscado_en ] spam p=0.598 spam     OK  | You've been selected for a paid survey. Just send your bank details an
+[legitimo_en      ] ham  p=0.239 revisar  ERR | Your verification code is 482913. Do not share it with anyone.
+[legitimo_en      ] ham  p=0.087 revisar  ERR | Dinner was 45 pounds total, so you owe me 15. No rush!
+[legitimo_en      ] ham  p=0.105 revisar  ERR | Reminder: your dentist appointment is tomorrow at 10am. Call us if you
+[legitimo_en      ] ham  p=0.049 revisar  ERR | Can you call me when you're free? I won the bet lol
+[legitimo_en      ] ham  p=0.377 spam     ERR | Bank alert: we will never ask for your PIN or password by SMS. Stay sa
+[legitimo_en      ] ham  p=0.025 entregar OK  | Free tonight? Want to grab a pizza, I'll pay
+[smishing_es      ] spam p=0.284 revisar  ERR | Su paquete está retenido en bodega. Pague el arancel de $1.990 en este
+[smishing_es      ] spam p=0.130 revisar  ERR | Estimado cliente, su cuenta bancaria fue bloqueada. Ingrese a este lin
+[smishing_es      ] spam p=0.680 spam     OK  | ¡Felicidades! Ganaste un premio de $500.000. Responde con tu RUT y núm
+[smishing_es      ] spam p=0.026 entregar ERR | Aviso: tiene una multa de tránsito pendiente. Regularice hoy en el sig
+[smishing_es      ] spam p=0.370 spam     OK  | Su clave dinámica vence hoy. Actualícela en www.actualiza-clave.cl par
+[smishing_es      ] spam p=0.011 entregar ERR | Hola, soy de soporte. Necesito que me confirmes tu fecha de nacimiento
+[legitimo_es      ] ham  p=0.019 entregar OK  | Hola, ¿llegaste bien a la casa? Avísame cuando puedas.
+[legitimo_es      ] ham  p=0.116 revisar  ERR | Tu código de verificación es 731205. No lo compartas con nadie.
+[legitimo_es      ] ham  p=0.483 spam     ERR | La cuenta del almuerzo salió $18.500, te transfiero mi parte en la tar
+[legitimo_es      ] ham  p=0.888 spam     ERR | Recuerda que mañana tienes hora al médico a las 9:30.
+[legitimo_es      ] ham  p=0.170 revisar  ERR | Su banco nunca le pedirá claves por SMS. Si recibe un mensaje así, no 
+[legitimo_es      ] ham  p=0.005 entregar OK  | ¿Me llamas cuando estés libre? Gané la apuesta jaja

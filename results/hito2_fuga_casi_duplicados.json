@@ -1,0 +1,7 @@
+{
+  "casi_duplicados_val_en_train": 17,
+  "casi_duplicados_val_spam": 11,
+  "casi_duplicados_test_en_train": 16,
+  "M1_recall_val_sin_casi_dup": 0.954,
+  "B1_recall_val_sin_casi_dup": 0.8506
+}
